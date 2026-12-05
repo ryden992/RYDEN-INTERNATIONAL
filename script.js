@@ -339,14 +339,14 @@ const products = [
     id: "picsart",
     name: "PicsArt Pro",
     category: "ott",
-    image: "images/picsart-pro.jpg",
+    image: "images/picsart-pro.svg",
     packs: [{ name: "PicsArt Pro", price: null }]
   },
   {
     id: "sony",
     name: "Sony LIV",
     category: "ott",
-    image: "images/sony-liv.jpg",
+    image: "images/sony-liv.svg",
     packs: [{ name: "Sony LIV Subscription", price: null }]
   },
   {
@@ -360,7 +360,7 @@ const products = [
     id: "fancode",
     name: "FanCode",
     category: "ott",
-    image: "images/fancode.png",
+    image: "images/fancode.svg",
     packs: [{ name: "FanCode Subscription", price: null }]
   },
   {
