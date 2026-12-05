@@ -216,7 +216,7 @@ const products = [
     id: "pubg-global",
     name: "PUBG Mobile Global",
     category: "pubg",
-    image: "images/pubg-global.jpg",
+    image: "images/pubg-global.svg",
     packs: [{ name: "PUBG Global UC Pack", price: null }]
   },
   {
@@ -404,28 +404,28 @@ const products = [
     id: "google-play",
     name: "Google Play Gift Card",
     category: "giftcards",
-    image: "images/google-play.jpg",
+    image: "images/google-play.svg",
     packs: [{ name: "Google Play Gift Card", price: null }]
   },
   {
     id: "apple-card",
     name: "Apple Gift Card",
     category: "giftcards",
-    image: "images/apple-gift-card.jpg",
+    image: "images/apple-gift-card.svg",
     packs: [{ name: "Apple Gift Card", price: null }]
   },
   {
     id: "steam",
     name: "Steam Wallet",
     category: "giftcards",
-    image: "images/steam-wallet.jpg",
+    image: "images/steam-wallet.svg",
     packs: [{ name: "Steam Wallet", price: null }]
   },
   {
     id: "playstation",
     name: "PlayStation Gift Card",
     category: "giftcards",
-    image: "images/playstation.jpg",
+    image: "images/playstation.svg",
     packs: [{ name: "PlayStation Gift Card", price: null }]
   }
 ];
