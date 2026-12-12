@@ -1057,14 +1057,24 @@ function renderMoreMenu() {
   infoDialog.classList.add("side-drawer");
   infoTitle.innerHTML = '<span class="drawer-title-mark"><img class="drawer-title-logo" src="./store-logo.jpg" alt="" width="44" height="44" decoding="async"></span><span>Welcome Back</span>';
 
+  const drawerIcons = {
+    home: '<svg viewBox="0 0 24 24" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>',
+    account: '<svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2z"/></svg>',
+    leaderboard: '<svg viewBox="0 0 24 24" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/></svg>',
+    support: '<svg viewBox="0 0 24 24" focusable="false"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19a5 5 0 0 1-5 3h-2"/></svg>',
+    terms: '<svg viewBox="0 0 24 24" focusable="false"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v6h5M9 13h7M9 17h7"/></svg>',
+    privacy: '<svg viewBox="0 0 24 24" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>',
+    refund: '<svg viewBox="0 0 24 24" focusable="false"><path d="M3 7v5h5"/><path d="M4.5 12a8 8 0 1 0 2-5.3L3 12"/></svg>'
+  };
+
   const options = [
-    { label: "Home", type: "home", icon: "⌂" },
-    { label: "My Account", type: "account", icon: "♙" },
-    { label: "Leaderboard", type: "leaderboard", icon: "🏆" },
-    { label: "Support", type: "support", icon: "♧" },
-    { label: "Terms & Conditions", type: "terms", icon: "▤" },
-    { label: "Privacy Policy", type: "privacy", icon: "◈" },
-    { label: "Refund Policy", type: "refund", icon: "↩" }
+    { label: "Home", type: "home", icon: "home" },
+    { label: "My Account", type: "account", icon: "account" },
+    { label: "Leaderboard", type: "leaderboard", icon: "leaderboard" },
+    { label: "Support", type: "support", icon: "support" },
+    { label: "Terms & Conditions", type: "terms", icon: "terms" },
+    { label: "Privacy Policy", type: "privacy", icon: "privacy" },
+    { label: "Refund Policy", type: "refund", icon: "refund" }
   ];
 
   infoContent.innerHTML = `
@@ -1076,7 +1086,7 @@ function renderMoreMenu() {
     <div class="more-menu drawer-main-links">
       ${options.map(item => `
         <button class="more-menu-item" type="button" data-more-action="${item.type}">
-          <span class="more-menu-icon" aria-hidden="true">${item.icon}</span>
+          <span class="more-menu-icon drawer-vector-icon" aria-hidden="true">${drawerIcons[item.icon]}</span>
           <span>${item.label}</span>
           <span class="more-menu-arrow" aria-hidden="true">›</span>
         </button>
