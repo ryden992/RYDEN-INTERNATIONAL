@@ -20,19 +20,27 @@
     .crown { color:var(--gold); font-size:17px; }
     h1 { margin:14px 0 8px; font-size:clamp(30px,8vw,42px); font-weight:900; letter-spacing:-1px; }
     .intro { margin:0; color:var(--muted); line-height:1.6; font-size:14px; }
-    .price-card { margin-top:23px; padding:20px 17px; border:1px solid rgba(232,199,120,.55); border-radius:19px; background:linear-gradient(135deg,rgba(125,91,31,.22),rgba(14,17,31,.92) 58%); box-shadow:inset 0 1px 0 #fff1; }
+    .price-card { position:relative; overflow:hidden; margin-top:23px; padding:21px 18px; border:1px solid rgba(239,197,91,.78); border-radius:20px; background:radial-gradient(ellipse at 12% 0%,rgba(255,222,139,.2),transparent 48%),linear-gradient(135deg,#30240f 0%,#171522 44%,#0b1020 100%); box-shadow:0 0 25px rgba(225,177,66,.12),inset 0 1px 0 rgba(255,245,207,.22),inset 0 -1px 0 rgba(0,0,0,.45); }
+    .price-card:after { content:""; position:absolute; top:-70%; left:-35%; width:42%; height:240%; transform:rotate(28deg); background:linear-gradient(90deg,transparent,rgba(255,245,204,.08),transparent); pointer-events:none; }
+    .price-label { color:#f4dfa7; text-shadow:0 1px 8px rgba(241,198,93,.18); }
+    .price { display:inline-block; color:#f8df9c; background:linear-gradient(180deg,#fff4c8 0%,#f5d985 28%,#d8a83e 62%,#fff0b0 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 2px 7px rgba(235,190,82,.23)); }
+    .once { color:#e8d9b6; }
     .price-label { color:#e9d9ae; font-size:10px; font-weight:800; letter-spacing:2px; }
     .price-line { display:flex; align-items:baseline; gap:8px; margin-top:7px; }
     .price { color:#f3d995; font-size:42px; line-height:1; font-weight:900; letter-spacing:-1.5px; }
     .once { color:#b9bfd3; font-size:12px; }
     .price-note { margin:9px 0 0; color:#aeb6ce; font-size:11px; line-height:1.5; }
     .section-title { margin:25px 0 12px; color:#edf1ff; font-size:13px; font-weight:800; letter-spacing:1px; }
-    .methods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-    .method { min-height:61px; display:flex; align-items:center; gap:10px; padding:12px; border:1px solid #293354; border-radius:14px; background:linear-gradient(145deg,#11182b,#090e1b); }
-    .method-mark { display:grid; place-items:center; width:32px; height:32px; flex:0 0 32px; border-radius:10px; background:#17234a; color:#dce5ff; font-size:14px; font-weight:900; }
-    .method:nth-child(2) .method-mark { color:#e0c4ff; background:#291747; }
-    .method:nth-child(3) .method-mark { color:#b9d3ff; background:#14294c; }
-    .method:nth-child(4) .method-mark { color:#8bdcff; background:#12314a; }
+    .methods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+    .method { min-height:72px; display:flex; align-items:center; gap:12px; padding:13px 12px; border:1px solid rgba(86,111,174,.42); border-radius:16px; background:linear-gradient(145deg,#151d33 0%,#0a1020 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 7px 18px rgba(0,0,0,.18); transition:border-color .2s ease,transform .2s ease; }
+    .method:active { transform:scale(.98); }
+    .method-logo { display:grid; place-items:center; width:43px; height:43px; flex:0 0 43px; padding:8px; border-radius:13px; background:#f8f9fc; box-shadow:0 3px 10px #0003; }
+    .method-logo img { display:block; width:100%; height:100%; object-fit:contain; }
+    .method-logo .logo-fallback { display:none; color:#25314f; font-size:13px; font-weight:900; }
+    .method-logo img:not([src]), .method-logo img[src=""] { display:none; }
+    .method-logo img.logo-failed { display:none; }
+    .method-logo img.logo-failed + .logo-fallback { display:block; }
+    
     .method strong { display:block; font-size:12px; line-height:1.2; }
     .method small { display:block; margin-top:4px; color:#8994b1; font-size:9px; }
     .checkout { width:100%; min-height:52px; margin-top:17px; border:1px solid #5969a0; border-radius:15px; color:#d0d5e8; background:linear-gradient(110deg,#242c4b,#171d34); font-size:14px; font-weight:800; letter-spacing:.2px; opacity:.82; cursor:not-allowed; }
@@ -62,10 +70,10 @@
 
       <h2 class="section-title">PAYMENT OPTIONS</h2>
       <div class="methods" aria-label="Planned payment methods">
-        <div class="method"><span class="method-mark" aria-hidden="true">UPI</span><div><strong>UPI</strong><small>Scan &amp; pay</small></div></div>
-        <div class="method"><span class="method-mark" aria-hidden="true">पे</span><div><strong>PhonePe</strong><small>Coming soon</small></div></div>
-        <div class="method"><span class="method-mark" aria-hidden="true">G</span><div><strong>Google Pay</strong><small>Coming soon</small></div></div>
-        <div class="method"><span class="method-mark" aria-hidden="true">P</span><div><strong>Paytm</strong><small>Coming soon</small></div></div>
+        <div class="method"><span class="method-logo"><img src="https://cdn.simpleicons.org/upi/589635" alt="UPI logo" onerror="this.classList.add('logo-failed')"><span class="logo-fallback">UPI</span></span><div><strong>UPI</strong><small>Scan &amp; pay · Coming soon</small></div></div>
+        <div class="method"><span class="method-logo"><img src="https://cdn.simpleicons.org/phonepe/5F259F" alt="PhonePe logo" onerror="this.classList.add('logo-failed')"><span class="logo-fallback">पे</span></span><div><strong>PhonePe</strong><small>Coming soon</small></div></div>
+        <div class="method"><span class="method-logo"><img src="https://cdn.simpleicons.org/googlepay/4285F4" alt="Google Pay logo" onerror="this.classList.add('logo-failed')"><span class="logo-fallback">G Pay</span></span><div><strong>Google Pay</strong><small>Coming soon</small></div></div>
+        <div class="method"><span class="method-logo"><img src="https://cdn.simpleicons.org/paytm/00BAF2" alt="Paytm logo" onerror="this.classList.add('logo-failed')"><span class="logo-fallback">Paytm</span></span><div><strong>Paytm</strong><small>Coming soon</small></div></div>
       </div>
 
       <button class="checkout" type="button" disabled aria-disabled="true"><span aria-hidden="true">♢</span> PAYMENT GATEWAY COMING SOON</button>
