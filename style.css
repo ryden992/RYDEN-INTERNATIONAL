@@ -3461,3 +3461,122 @@ button.category-tab,
     max-width: 88px;
   }
 }
+
+
+
+/* PAYMENT METHODS — refined compact brand tiles; RYO Coin centered as the featured method. */
+.payment-methods {
+  background: linear-gradient(145deg, rgba(8,11,25,.98), rgba(9,7,24,.98));
+  border: 1px solid rgba(105,119,220,.48);
+  border-radius: 28px;
+  box-shadow: 0 14px 38px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.035);
+  padding: 20px 16px 22px;
+}
+.payment-heading { margin-bottom: 18px; }
+.payment-heading h2 { letter-spacing: .6px; }
+.payment-method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+.payment-method {
+  min-width: 0;
+  min-height: 76px;
+  padding: 12px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  border: 1px solid rgba(119,132,185,.27);
+  border-radius: 16px;
+  background: linear-gradient(150deg, #101426 0%, #090d1a 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 5px 14px rgba(0,0,0,.15);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.payment-method strong {
+  max-width: 100%;
+  font-size: clamp(12px, 3.5vw, 16px);
+  line-height: 1.15;
+  font-weight: 800;
+  white-space: normal;
+}
+.payment-method > span:not(.ryo-coin-icon) {
+  font-size: 10px;
+  line-height: 1.25;
+  color: #aeb7cf;
+}
+.payment-method:active { transform: scale(.97); }
+.pay-upi { color:#f4f6ff; letter-spacing:1.2px; }
+.pay-phonepe { color:#d8b7ff; }
+.pay-mark { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; color:#fff; background:linear-gradient(145deg,#8b4bd4,#5523a2); }
+.pay-gpay { color:#f5f6ff; }
+.pay-gpay span { color:#4285f4; }
+.pay-paytm { color:#43c5ff; font-style:italic; }
+.pay-bhim { color:#e9efff; font-style:italic; }
+.pay-amazon { color:#f5f5fb; }
+.pay-amazon span { color:#ffb84d; }
+.pay-airtel { color:#ff7d8d; }
+.pay-airtel span { color:#d5d8e6; }
+.pay-jio { color:#f6f7ff; }
+.pay-jio span { padding:3px 6px; border-radius:20px; color:#fff; background:#1268c7; }
+.pay-fampay { color:#ffc56e; }
+.payment-method.payment-ryo {
+  grid-column: 2;
+  min-height: 82px;
+  flex-direction: column;
+  gap: 5px;
+  border: 1px solid rgba(231,190,91,.72);
+  background: radial-gradient(circle at 50% 0%, rgba(212,164,65,.17), transparent 72%), linear-gradient(150deg,#17152a,#0b0d19);
+  box-shadow: 0 0 18px rgba(212,164,65,.10), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.payment-ryo strong { color:#f4dfaa; font-size:14px; }
+.ryo-coin-icon {
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  flex:0 0 32px;
+  border:1px solid #f7d98c;
+  border-radius:50%;
+  color:#281b08 !important;
+  background:linear-gradient(145deg,#fff2bd,#d69b32 75%,#a86d16);
+  font-size:19px !important;
+  font-weight:1000;
+  box-shadow:0 0 13px rgba(240,189,83,.27);
+}
+.payment-more {
+  margin-top: 13px;
+  padding: 13px 10px;
+  border: 1px dashed rgba(119,132,185,.35);
+  border-radius: 15px;
+  background: rgba(11,14,29,.72);
+  color: #d7dcf4;
+  text-align:center;
+  letter-spacing:4px;
+}
+.payment-more span {
+  display:block;
+  margin-top:5px;
+  color:#9ba4bd;
+  font-size:11px;
+  letter-spacing:0;
+}
+.payment-security {
+  margin: 17px 0 0;
+  text-align:center;
+  color:#d1d6ed;
+  font-size:12px;
+}
+.payment-security small { display:block; margin-top:5px; color:#8992aa; font-size:10px; }
+@media (min-width:600px) {
+  .payment-methods { max-width:760px; margin-left:auto; margin-right:auto; padding:24px; }
+  .payment-method-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:380px) {
+  .payment-methods { padding:17px 12px 19px; }
+  .payment-method-grid { gap:8px; }
+  .payment-method { min-height:70px; padding:10px 5px; border-radius:14px; }
+}
